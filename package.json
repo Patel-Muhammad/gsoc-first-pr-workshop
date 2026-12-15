@@ -1,0 +1,14 @@
+{
+  "name": "gsoc-first-pr-workshop",
+  "version": "1.0.0",
+  "description": "One small web app, three levels. Practice your first open source pull request.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/basic.test.js",
+    "test:bugs": "node --test tests/bug-hunt.test.js"
+  },
+  "license": "MIT"
+}

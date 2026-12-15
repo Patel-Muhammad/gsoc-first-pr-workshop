@@ -10,10 +10,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
+          node-version: 22
       - name: Basic tests
-        run: python -m unittest tests.test_basic -v
+        run: npm test
       - name: Participant file check
-        run: python scripts/check_participants.py origin/${{ github.base_ref }}
+        run: node scripts/check-participants.js origin/${{ github.base_ref }}

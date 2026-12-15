@@ -1,69 +1,83 @@
-# GSoC Helper: one app, three levels
+# GSoC Wall: one app, three levels
 
-A tiny command line app, made for a Google Summer of Code workshop.
-You will work on **this one app**, in **three levels**. Each level is a real pull request.
+A small web app for a Google Summer of Code workshop. You work on **this one app**, in **three levels**.
+Every level changes something you can **see in your browser**, and every level is a real pull request.
+
+![The GSoC Wall](docs/app.png)
+
+## Run it (1 minute)
+
+You need [Node.js](https://nodejs.org) 18 or newer. There is nothing to install.
 
 ```bash
-python3 -m gsoc_helper wall            # who joined (Level 1)
-python3 -m gsoc_helper days-until 2027-03-30
-python3 -m gsoc_helper stipend 3000    # the 2 payments
-python3 -m gsoc_helper eligible 18 0
-python3 -m gsoc_helper size medium
+git clone https://github.com/YOUR-GITHUB-NAME/gsoc-first-pr-workshop.git
+cd gsoc-first-pr-workshop
+node server.js
 ```
 
-You only need Python 3.9 or newer. No installs.
+Open **http://localhost:3000**. Keep it running. After each change, refresh the page.
+
+No Node on your computer? On GitHub click **Code → Codespaces → Create**, then run `node server.js` there.
+
+## How it works
+
+```
+ your browser            node server.js              your files
+┌──────────────┐  /api   ┌────────────────┐  reads   ┌────────────────────┐
+│ public/      │ ──────▶ │ server/        │ ───────▶ │ participants/*.json│
+│ index, css,  │         │ participants.js│          └────────────────────┘
+│ app.js       │ ◀─ uses ─ lib/gsoc.js (shared logic, also tested)
+└──────────────┘
+```
 
 ---
 
-## Level 1: put yourself in the app (10 to 15 minutes)
+## Level 1: put your card on the wall (10 to 15 minutes)
 
-You add one file. The app's `wall` command then shows your name.
+You add one file. The back end reads it, and your card appears on the page.
 
-1. Click **Fork** on GitHub.
-2. Clone your fork:
+1. Click **Fork** on GitHub, then clone your fork.
+2. Make a branch: `git checkout -b add-YOUR-GITHUB-NAME`
+3. Copy `participants/_TEMPLATE.json` to `participants/YOUR-GITHUB-NAME.json`. Fill it in.
+4. Refresh http://localhost:3000. **Your card is there.**
+   (If the page shows a red message, your JSON has a typo. Read the message and fix it.)
+5. Commit, push, and open a pull request:
    ```bash
-   git clone https://github.com/YOUR-GITHUB-NAME/gsoc-first-pr-workshop.git
-   cd gsoc-first-pr-workshop
-   ```
-3. Make a branch:
-   ```bash
-   git checkout -b add-YOUR-GITHUB-NAME
-   ```
-4. Copy `participants/_TEMPLATE.md` to `participants/YOUR-GITHUB-NAME.md`. Fill it in.
-5. Check it worked:
-   ```bash
-   python3 -m gsoc_helper wall
-   ```
-6. Commit and push:
-   ```bash
-   git add participants/YOUR-GITHUB-NAME.md
-   git commit -m "Add YOUR-GITHUB-NAME to participants"
+   git add participants/YOUR-GITHUB-NAME.json
+   git commit -m "Add YOUR-GITHUB-NAME to the wall"
    git push origin add-YOUR-GITHUB-NAME
    ```
-7. Open a pull request. Fill in the template.
 
 Each person adds a different file, so pull requests do not clash.
 
-## Level 2: fix a small issue
+## Level 2: fix a small thing you can see
 
-Open the [Issues](../../issues) tab and filter by the label `level 2`. These are small: a typo, a link, a docstring, a test.
-1. Comment on one issue: "I would like to work on this".
+Open the [Issues](../../issues) tab and filter by the label `level 2`.
+These are small fixes in `public/`: a spelling mistake, a broken link, a missing label for screen readers, text that is too hard to read.
+
+1. Comment: "I would like to work on this".
 2. Wait until the maintainer assigns it to you.
-3. Fix it and open a pull request that mentions the issue (for example `Fixes #3`).
+3. Fix it, refresh the page, and open a pull request that says `Fixes #3` (use the issue number).
 
 ## Level 3: find a real bug with AI
 
-The app has 3 bugs on purpose. The tests show them:
+The app has 3 bugs on purpose. You can see them on the page:
+
+- The **countdown** is one day too long.
+- The **stipend calculator** pays in the wrong order.
+- The **"Can I join?"** card says an 18 year old is not eligible.
+
+Tests show them too:
 
 ```bash
-python3 -m unittest tests.test_bug_hunt -v
+npm run test:bugs
 ```
 
 Use an AI tool (for example Claude Code) like a tutor:
-1. Ask it to explain what the failing test expects.
+1. Ask it what the failing test expects.
 2. Ask where the bug could be, and why.
 3. Make the smallest fix yourself. Understand every line.
-4. Run the tests again, then open a pull request. The issues with the label `level 3` match these bugs.
+4. Run the tests again, refresh the page, and open a pull request.
 
 Always check a real project's AI policy before you use AI there.
 
@@ -72,7 +86,7 @@ Always check a real project's AI policy before you use AI there.
 ## Run the basic tests
 
 ```bash
-python3 -m unittest tests.test_basic -v
+npm test
 ```
 
 ## Rules

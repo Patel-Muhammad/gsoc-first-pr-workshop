@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSoC Wall</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <h1>GSoC Wall</h1>
+      <p class="sub">Everyone who joind the workshop.</p>
+      <p class="count"><span id="count">0</span> people on the wall</p>
+    </header>
+
+    <section class="tools" aria-label="GSoC tools">
+      <article class="card" id="countdown-card">
+        <h2>Proposals open in</h2>
+        <p class="big"><span id="days">–</span> <span class="unit">days</span></p>
+        <p class="note">Contributor applications open on <b>15 March 2027</b>.</p>
+      </article>
+
+      <article class="card" id="stipend-card">
+        <h2>Stipend calculater</h2>
+        <div class="field">
+          <input id="total" type="number" min="0" step="50" value="3000">
+          <span class="suffix">USD in total</span>
+        </div>
+        <div class="split" aria-live="polite">
+          <div class="bar-row"><span>Midterm</span><div class="track"><div class="fill" id="bar-mid"></div></div><b id="amt-mid"></b></div>
+          <div class="bar-row"><span>Final</span><div class="track"><div class="fill" id="bar-fin"></div></div><b id="amt-fin"></b></div>
+        </div>
+        <p class="note">Google pays <b>45%</b> after the midterm and <b>55%</b> at the end.</p>
+      </article>
+
+      <article class="card" id="eligible-card">
+        <h2>Can I join?</h2>
+        <div class="field">
+          <label for="age">Age</label>
+          <input id="age" type="number" min="0" value="18">
+        </div>
+        <div class="field">
+          <label for="years">Years in open source</label>
+          <input id="years" type="number" min="0" step="0.5" value="0">
+        </div>
+        <p id="verdict" class="verdict" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section aria-labelledby="wall-title">
+      <h2 id="wall-title" class="section-title">The wall</h2>
+      <div id="errors" class="errors" hidden></div>
+      <div id="wall" class="wall"></div>
+      <p id="empty" class="note" hidden>Nobody yet. Add your file in <code>participants/</code> and refresh.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Practice repo for a Google Summer of Code workshop.</p>
+    <p>
+      <a href="https://summerofcode.withgoogle.com/">GSoC site</a> ·
+      <a href="https://developers.google.com/open-source/gsoc/faq-page">FAQ</a> ·
+      <a href="https://developers.google.com/open-source/gsoc/timeline">Timeline</a>
+    </p>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "GSoC workshop",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "GSoC Wall", "onAutoForward": "openBrowser" }
+  }
+}
