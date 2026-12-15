@@ -1,6 +1,8 @@
 # GSoC Wall: one app, two levels
 
 A small web app for a Google Summer of Code workshop. You work on **this one app**, in **two levels**.
+
+**Live site: https://gsoc-wall.vercel.app** (updates by itself when a pull request is merged)
 Every level changes something you can **see in your browser**, and every level is a real pull request.
 
 ![The GSoC Wall](docs/app.png)
