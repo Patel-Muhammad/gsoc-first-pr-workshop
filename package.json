@@ -4,11 +4,14 @@
   "description": "One small web app, two levels. Practice your first open source pull request.",
   "type": "module",
   "private": true,
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "node server.js",
     "test": "node --test tests/basic.test.js",
-    "test:bugs": "node --test tests/bug-hunt.test.js"
+    "test:bugs": "node --test tests/bug-hunt.test.js",
+    "build": "mkdir -p public/lib && cp lib/gsoc.js public/lib/gsoc.js"
   },
   "license": "MIT"
 }
