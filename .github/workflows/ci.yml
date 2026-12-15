@@ -1,0 +1,19 @@
+name: checks
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Basic tests
+        run: python -m unittest tests.test_basic -v
+      - name: Participant file check
+        run: python scripts/check_participants.py origin/${{ github.base_ref }}
