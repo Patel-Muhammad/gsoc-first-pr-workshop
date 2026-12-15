@@ -1,7 +1,10 @@
 {
+  "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "functions": {
-    "api/participants.js": { "includeFiles": "participants/**" }
+    "api/participants.js": {
+      "includeFiles": "participants/**"
+    }
   }
 }
