@@ -1,6 +1,6 @@
-# GSoC Wall: one app, three levels
+# GSoC Wall: one app, two levels
 
-A small web app for a Google Summer of Code workshop. You work on **this one app**, in **three levels**.
+A small web app for a Google Summer of Code workshop. You work on **this one app**, in **two levels**.
 Every level changes something you can **see in your browser**, and every level is a real pull request.
 
 ![The GSoC Wall](docs/app.png)
@@ -50,24 +50,24 @@ You add one file. The back end reads it, and your card appears on the page.
 
 Each person adds a different file, so pull requests do not clash.
 
-## Level 2: fix a small thing you can see
+## Level 2: fix something you can see
 
-Open the [Issues](../../issues) tab and filter by the label `level 2`.
-These are small fixes in `public/`: a spelling mistake, a broken link, a missing label for screen readers, text that is too hard to read.
+Open the [Issues](../../issues) tab and filter by the label `level 2`. Pick one.
 
+**Quick fixes** in `public/`: a spelling mistake, a broken link, a missing label for screen readers, text that is too hard to read.
+
+**Bugs** in `lib/gsoc.js`. You can see all three on the page:
+
+- The **countdown** is one day too long.
+- The **stipend calculator** pays in the wrong order (it should be 45% after the midterm, 55% at the end).
+- The **"Can I join?"** card says an 18 year old is not eligible.
+
+Steps:
 1. Comment: "I would like to work on this".
 2. Wait until the maintainer assigns it to you.
 3. Fix it, refresh the page, and open a pull request that says `Fixes #3` (use the issue number).
 
-## Level 3: find a real bug with AI
-
-The app has 3 bugs on purpose. You can see them on the page:
-
-- The **countdown** is one day too long.
-- The **stipend calculator** pays in the wrong order.
-- The **"Can I join?"** card says an 18 year old is not eligible.
-
-Tests show them too:
+For the bugs, tests show them too:
 
 ```bash
 npm run test:bugs

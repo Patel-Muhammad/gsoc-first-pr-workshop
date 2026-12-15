@@ -1,7 +1,7 @@
 {
   "name": "gsoc-first-pr-workshop",
   "version": "1.0.0",
-  "description": "One small web app, three levels. Practice your first open source pull request.",
+  "description": "One small web app, two levels. Practice your first open source pull request.",
   "type": "module",
   "private": true,
   "engines": { "node": ">=18" },
