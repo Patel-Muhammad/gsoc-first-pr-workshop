@@ -29,3 +29,17 @@ def stipend_split(total):
 def is_eligible(age, years_in_open_source):
     """GSoC needs 18 or older, and about 2 years or less in open source."""
     return age > 18 and years_in_open_source <= 2
+
+
+def wall(folder):
+    """Return the names of everyone who added a file to the participants folder."""
+    from pathlib import Path
+
+    names = []
+    for f in sorted(Path(folder).glob("*.md")):
+        if f.name.startswith("_") or f.name == "README.md":
+            continue
+        lines = f.read_text(encoding="utf-8").splitlines()
+        title = lines[0].lstrip("# ").strip() if lines else ""
+        names.append(title or f.stem)
+    return names
